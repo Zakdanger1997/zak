@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;font-family:"Inter Display","Inter",sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0d0f14;color:#fff}
+.s+.s{margin-top:20px}
+.photo{position:absolute;left:0;top:0;width:1080px;height:1080px;object-fit:cover}
+.fade{position:absolute;left:0;top:700px;width:1080px;height:390px;background:linear-gradient(rgba(13,15,20,0),#0d0f14)}
+.txt{position:absolute;left:72px;right:72px;bottom:84px}
+.kick{display:inline-block;background:#d0021b;color:#fff;font-weight:800;font-size:26px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;border-radius:6px;margin-bottom:26px}
+h1{font-size:84px;line-height:1;font-weight:900;letter-spacing:-2px}
+h2{font-size:64px;line-height:1.04;font-weight:900;letter-spacing:-1.5px}
+p{font-size:34px;line-height:1.35;color:#c9ced8;margin-top:22px;font-weight:500}
+b.r{color:#ff3348}
+.page{position:absolute;top:44px;right:56px;font-size:24px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:8px 16px;border-radius:30px}
+.logo{position:absolute;top:44px;left:56px;height:52px}
+.swipe{position:absolute;bottom:40px;right:72px;font-size:24px;font-weight:700;color:#8a91a0;letter-spacing:2px}
+/* light slides */
+.light{background:#f2f2f0;color:#14161b}
+.light p{color:#4a505c}
+.cover{background:radial-gradient(circle at 75% 35%,#d4d3cf,#c6c5c0 70%)}
+.cover .photo{left:auto;right:-30px;top:110px;width:680px;height:auto;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 48% 52% at 50% 50%,#000 72%,transparent 100%)}
+.cover .txt{top:230px;bottom:auto;right:520px}
+.cover h1{font-size:104px}
+.cover .bigq{font-size:34px;font-weight:700;color:#d0021b;margin-top:34px;line-height:1.3}
+.prod{background:#fff}
+.prod .photo{top:170px;left:40px;width:1000px;height:auto;object-fit:contain}
+.list{margin-top:26px}
+.list div{font-size:32px;line-height:1.3;color:#4a505c;font-weight:600;padding:12px 0 12px 46px;position:relative;border-top:1px solid #d9d9d5}
+.list div:before{content:"";position:absolute;left:4px;top:24px;width:20px;height:20px;border-radius:50%;background:#d0021b}
+.end .cta{margin-top:30px;font-size:36px;font-weight:800;color:#fff}
+.web{font-size:24px;color:#8a91a0;margin-top:18px;letter-spacing:1px}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="s light cover">
+  <img class="logo" src="img/imak-logo.png">
+  <img class="photo" src="img/hardhat.png">
+  <div class="txt">
+    <div class="kick">Gearbox life</div>
+    <h1>10 years or 10 months?</h1>
+    <div class="bigq">3 details that decide it. Most of them happen before the gearbox is even ordered.</div>
+  </div>
+  <div class="swipe">SWIPE →</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <img class="photo" src="img/bed.png"><div class="fade"></div>
+  <div class="page">2 / 6</div>
+  <div class="txt">
+    <div class="kick">The call</div>
+    <h2>It always comes at the worst time.</h2>
+    <p>"The gearbox is down. The line is stopped. <b class="r">Again.</b>"<br>When I get there, the gearbox is rarely the real problem. The <b class="r">selection</b> is.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <img class="photo" src="img/surf.png"><div class="fade"></div>
+  <div class="page">3 / 6</div>
+  <div class="txt">
+    <div class="kick">Detail 1 · The right load</div>
+    <h2>A mixer is not a conveyor.</h2>
+    <p>Shock loads, starts per hour, hours per day. Size it for the <b class="r">real duty</b> with the right service factor, not just the motor's kW.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <img class="photo" src="img/install.png"><div class="fade"></div>
+  <div class="page">4 / 6</div>
+  <div class="txt">
+    <div class="kick">Detail 2 · The right coupling</div>
+    <h2>The weakest link sets the torque.</h2>
+    <p>Coupling, shaft and mounting have to carry the same load as the gearbox. Overhung loads and misalignment kill bearings <b class="r">quietly</b>.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="s light prod">
+  <img class="photo" src="img/ir.png">
+  <div class="page" style="background:rgba(0,0,0,.08);color:#14161b">5 / 6</div>
+  <div class="txt">
+    <div class="kick">Detail 3 · The right drive</div>
+    <h2>…for where it actually lives.</h2>
+    <div class="list">
+      <div>Dust, washdown or outdoors? Pick the right IP protection</div>
+      <div>Heat, cold, altitude: check the thermal rating</div>
+      <div>Mounting position decides the oil level and lubrication</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="s end">
+  <img class="photo" src="img/sunrise.png"><div class="fade"></div>
+    <div class="page">6 / 6</div>
+  <div class="txt">
+    <div class="kick">Done right</div>
+    <h2>It runs quietly. For years.<br>And nobody calls you at 3 a.m.</h2>
+    <div class="cta">Which detail bit you last time? 👇</div>
+    <div class="web">i.Mak Gearboxes &amp; Drives · www.imakreduktor.com</div>
+  </div>
+</section>
+</body></html>
