@@ -30,7 +30,7 @@
     },
     {
       "name": "ai-video-studio",
-      "description": "Free local AI video studio: Claude writes the script, free TTS and image services voice and draw it, ffmpeg renders narrated explainers and shorts in any language.",
+      "description": "Free local AI video studio: Claude writes the script, free TTS and image services voice and draw it, ffmpeg renders narrated explainers and shorts in any language. Plus yt-dlp downloads, transcripts and clips.",
       "source": "./ai-video-studio",
       "category": "video"
     }

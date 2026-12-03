@@ -29,9 +29,10 @@ Do not ask about anything else. Reasonable defaults: 90 s, 9:16, `stickman`, cap
 
 ## 2. If a reference video was given
 
-Mirror its *structure*, never its words or pictures. Get the transcript with
-`yt-dlp --skip-download --write-auto-subs --sub-langs "<lang>.*" <url>` (falls back to
-the title and description when subtitles are unavailable), then write down its beat
+Mirror its *structure*, never its words or pictures. Get the transcript and metadata with
+`python3 <plugin root>/tools/ytgrab.py reference <url> --dir <project folder>` (see the
+`yt-dlp` skill; it falls back to the title and description when subtitles are
+unavailable, and records length, aspect and words per minute), then write down its beat
 sheet: hook, promise, everyday analogy, mechanism steps, numbers, a common
 misconception corrected, recap, kicker. Rebuild the same beats for the new topic.
 

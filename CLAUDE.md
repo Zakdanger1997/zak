@@ -49,10 +49,11 @@ salesably-marketplace/
 │   ├── README.md
 │   └── skills/
 │       └── reverse-engineer-anything/   # SKILL.md + references/ copied from upstream
-├── ai-video-studio/         # Video plugin (1 skill + freevid pipeline: edge-tts, Pollinations, ffmpeg)
+├── ai-video-studio/         # Video plugin (2 skills + freevid pipeline: edge-tts, Pollinations, ffmpeg, yt-dlp)
 │   ├── .claude-plugin/plugin.json
 │   ├── skills/make-ai-video/SKILL.md
-│   ├── tools/               # freevid.py, styles.json, requirements.txt
+│   ├── skills/yt-dlp/SKILL.md   # download / transcript / clip / reference via tools/ytgrab.py
+│   ├── tools/               # freevid.py, ytgrab.py, styles.json, requirements.txt
 │   ├── fonts/               # Cairo-Bold.ttf for Arabic captions
 │   └── examples/
 ├── gearbox-explainer-video/ # Stand-alone project: hand-animated Arabic explainer short (Canvas + edge-tts + ffmpeg)

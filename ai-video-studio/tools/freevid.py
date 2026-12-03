@@ -7,6 +7,9 @@
     freevid.py assemble project.json   # Ken Burns motion + captions + narration -> final.mp4
     freevid.py all      project.json   # everything above, in order
 
+A scene may set "video": "clips/mine.mp4" (+ optional "video_start": seconds) to use real
+footage instead of an AI picture, e.g. a clip cut with ytgrab.py.
+
 Every stage is idempotent: existing audio/images are reused, delete a file to redo it.
 Requires: python3, ffmpeg (with libass), `pip install edge-tts requests pillow`.
 """
@@ -160,6 +163,11 @@ def images(p):
     for sc in p['scenes']:
         out = wd(p, 'images', f"scene{sc['n']:02d}.jpg")
         sc['image_file'] = out
+        if sc.get('video'):  # real footage scene: grab a still for the contact sheet, no AI picture
+            if not os.path.exists(out):
+                run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-ss', str(sc.get('video_start', 0)), '-i', scene_video(p, sc),
+                     '-frames:v', '1', '-vf', f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", out])
+            log(f"scene {sc['n']}: video clip"); continue
         if os.path.exists(out) and os.path.getsize(out) > 5000:
             continue
         prompt = f"{sc['image']}, {p['style_prompt']}, {p['negative']}".strip(', ')
@@ -254,6 +262,21 @@ def kenburns(p, sc, out):
          '-vf', vf, '-frames:v', str(n), '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-an', out])
 
 
+def scene_video(p, sc):
+    f = os.path.join(p['_dir'], sc['video'])
+    if not os.path.exists(f):
+        sys.exit(f"scene {sc['n']}: video not found: {f}")
+    return f
+
+
+def footage(p, sc, out):
+    """A scene made from a real video clip: cover-crop to the frame, loop if short, trim to the line, mute."""
+    w, h = SIZES[p['aspect']]; fps = p['fps']
+    vf = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},setsar=1,format=yuv420p"
+    run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-stream_loop', '-1', '-ss', str(sc.get('video_start', 0)), '-i', scene_video(p, sc),
+         '-t', f"{sc['dur']:.3f}", '-vf', vf, '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-an', out])
+
+
 def assemble(p):
     if 'total' not in p:
         tl = json.load(open(wd(p, 'timeline.json'), encoding='utf-8'))
@@ -266,7 +289,7 @@ def assemble(p):
         sc.setdefault('image_file', wd(p, 'images', f"scene{sc['n']:02d}.jpg"))
         clip = wd(p, 'clips', f"scene{sc['n']:02d}.mp4")
         if not os.path.exists(clip):
-            kenburns(p, sc, clip)
+            (footage if sc.get('video') else kenburns)(p, sc, clip)
         clips.append(clip)
     lst = wd(p, 'clips', 'list.txt')
     open(lst, 'w').write(''.join(f"file '{os.path.abspath(c)}'\n" for c in clips))
