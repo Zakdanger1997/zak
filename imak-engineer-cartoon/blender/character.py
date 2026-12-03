@@ -319,7 +319,7 @@ class Character:
             link(cuff, J["wr" + s], (0, 0, 0.005), m=M["shirt"])
             hand = sphere("hand" + s, 0.055, 24)
             link(hand, J["wr" + s], (0, 0, -0.05), scale=(0.8, 0.6, 1.0), m=M["skin"])
-            th = limb("thumbMesh" + s, 0.055, 0.017, 0.015, M["skin"])
+            th = limb("thumbMesh" + s, 0.07, 0.022, 0.019, M["skin"])
             link(th, J["thumb" + s])
             # legs
             th_ = limb("thigh" + s, 0.26, 0.085, 0.07, M["suit"])
