@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- "The 3 A.M. Call": 4:5 LinkedIn short starring the iMak-Engineer cartoon. Frame-exact: tools/record.js calls renderAt(t). -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#0d0f14;font-family:"Inter Display","Inter",sans-serif;color:#fff}
+.layer{position:absolute;inset:0;opacity:0;overflow:hidden}
+.layer img.bg{position:absolute;left:50%;top:50%;width:1350px;height:1350px;transform-origin:50% 50%}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));pointer-events:none}
+.bot{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(rgba(13,15,20,0),rgba(13,15,20,.92))}
+.cap{position:absolute;left:70px;right:70px;bottom:120px;opacity:0}
+.kick{display:inline-block;background:#d0021b;font-weight:800;font-size:28px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;border-radius:6px;margin-bottom:22px}
+.big{font-size:74px;line-height:1.02;font-weight:900;letter-spacing:-1.5px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.mid{font-size:44px;line-height:1.2;font-weight:700;color:#e6e9ef;margin-top:16px;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+.r{color:#ff3348}
+.clock{position:absolute;top:90px;left:70px;font-size:120px;font-weight:900;letter-spacing:-3px;color:#fff;opacity:0;text-shadow:0 0 40px rgba(120,170,255,.6)}
+.clock small{display:block;font-size:30px;letter-spacing:6px;font-weight:700;color:#9fb8ff;margin-top:-6px}
+.flash{position:absolute;inset:0;background:#fff3c4;opacity:0;mix-blend-mode:screen}
+/* detective lens */
+.lens{position:absolute;width:560px;height:560px;border-radius:50%;border:22px solid #1b1d22;box-shadow:0 0 0 6px #c9a227,0 30px 60px rgba(0,0,0,.6);overflow:hidden;opacity:0;left:260px;top:250px}
+.lens img{position:absolute;width:3400px;height:3400px}
+.handle{position:absolute;width:46px;height:260px;background:linear-gradient(90deg,#3a2414,#6b4423,#3a2414);border-radius:14px;opacity:0;left:740px;top:740px;transform:rotate(-45deg);transform-origin:50% 0}
+.tag{position:absolute;opacity:0;background:#fff;color:#14161b;font-weight:800;font-size:34px;padding:12px 22px 12px 62px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
+.tag:before{content:"✕";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#d0021b;color:#fff;font-size:22px;line-height:36px;text-align:center}
+.tag.ok:before{content:"✓";background:#16a34a}
+/* product */
+#prod{background:radial-gradient(circle at 50% 40%,#ffffff,#e9e9e6 70%)}
+#prod img.p{mix-blend-mode:multiply;position:absolute;left:50%;top:430px;width:1000px;transform:translate(-50%,-50%)}
+.sweep{position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg)}
+#prod .cap .big{color:#14161b;text-shadow:none}
+#prod .cap .mid{color:#4a505c;text-shadow:none}
+.chk{font-size:40px;font-weight:800;color:#14161b;margin-top:14px;opacity:0}
+.chk b{display:inline-block;width:44px;height:44px;border-radius:50%;background:#d0021b;color:#fff;text-align:center;line-height:44px;font-size:26px;margin-right:16px;vertical-align:4px}
+/* end */
+#end{background:radial-gradient(circle at 50% 38%,#1a1d25,#0d0f14 70%)}
+#end .logo{position:absolute;left:50%;top:330px;width:520px;transform:translateX(-50%)}
+#end .q{position:absolute;left:80px;right:80px;top:600px;text-align:center;font-size:66px;font-weight:900;line-height:1.08;letter-spacing:-1px}
+#end .web{position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:30px;color:#8a91a0;letter-spacing:2px}
+#end .line{position:absolute;left:50%;top:560px;height:6px;width:0;background:#d0021b;transform:translateX(-50%);border-radius:3px}
+</style></head><body>
+
+<div class="layer" id="bed"><img class="bg" src="img/bed.png"><div class="vig"></div><div class="bot"></div>
+  <div class="clock" id="clock">3:07<small>AM · FRIDAY</small></div>
+  <div class="cap" id="c1"><div class="kick">Incoming call</div><div class="big">"The mixer gearbox died. <span class="r">Again.</span>"</div></div>
+</div>
+
+<div class="layer" id="surf"><img class="bg" src="img/surf.png"><div class="vig"></div><div class="bot"></div>
+  <div class="cap" id="c2"><div class="big">Third one this year.</div><div class="mid">Time to find out <span class="r">why</span>.</div></div>
+</div>
+
+<div class="layer" id="det"><img class="bg" src="img/surf.png" style="filter:brightness(.45) saturate(.6) blur(3px)"><div class="vig"></div>
+  <div class="lens" id="lens"><img src="img/surf.png" id="lensimg"></div><div class="handle" id="handle"></div>
+  <div class="tag" id="t1" style="left:70px;top:120px">Shock loads from the mixer</div>
+  <div class="tag" id="t2" style="left:330px;top:870px">Sized like a conveyor drive</div>
+  <div class="tag" id="t3" style="left:120px;top:990px">Coupling picked on price</div>
+  <div class="cap" id="c3" style="bottom:80px"><div class="kick">Verdict</div><div class="big">The gearbox wasn't the problem. The <span class="r">selection</span> was.</div></div>
+</div>
+
+<div class="layer" id="prod"><img class="p" src="img/ir.png" id="pimg"><div class="sweep" id="sweep"></div>
+  <div class="cap" id="c4" style="bottom:110px"><div class="kick">The fix</div><div class="big">Sized for the real duty.</div>
+    <div class="chk" id="k1"><b>✓</b>The right load</div>
+    <div class="chk" id="k2"><b>✓</b>The right coupling</div>
+    <div class="chk" id="k3"><b>✓</b>The right drive for where it lives</div>
+  </div>
+</div>
+
+<div class="layer" id="inst"><img class="bg" src="img/install.png"><div class="vig"></div><div class="bot"></div><div class="flash" id="flash"></div>
+  <div class="cap" id="c5"><div class="big">Bolted on.<br>Line running.</div></div>
+</div>
+
+<div class="layer" id="sun"><img class="bg" src="img/sunrise.png"><div class="vig"></div><div class="bot"></div>
+  <div class="cap" id="c6"><div class="kick">6 months later</div><div class="big">Nobody calls at 3 a.m.</div><div class="mid">In gearboxes, the details decide everything.</div></div>
+</div>
+
+<div class="layer" id="end"><img class="logo" src="img/imak-logo-white.png"><div class="line" id="eline"></div>
+  <div class="q" id="eq">Which detail bit you last time? 👇</div><div class="web">i.MAK GEARBOXES &amp; DRIVES · WWW.IMAKREDUKTOR.COM</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => cl((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const out = x => 1 - Math.pow(1 - x, 3);
+const win = (t, a, b, f = .35) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));   // fade in/out envelope
+const noise = (t, s) => Math.sin(t * 91.7 + s) * .6 + Math.sin(t * 57.3 + s * 2) * .4;
+// scene windows (s)
+const S = { bed: [0, 5.6], surf: [5.4, 10.2], det: [10.0, 15.8], prod: [15.6, 20.4], inst: [20.2, 24.6], sun: [24.4, 30.4], end: [30.2, 34] };
+const TOTAL = 34;
+function bg(id, t, z0, z1, x0, x1, y0, y1, shake = 0) {
+  const [a, b] = S[id], k = ease(ramp(t, a, b)), z = z0 + (z1 - z0) * k;
+  const x = x0 + (x1 - x0) * k + shake * noise(t, 1), y = y0 + (y1 - y0) * k + shake * noise(t, 7);
+  $(id).querySelector('img.bg').style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${z})`;
+}
+function cap(id, t, a, b) { const e = win(t, a, b, .3); const el = $(id); el.style.opacity = e; el.style.transform = `translateY(${(1 - out(ramp(t, a, a + .45))) * 50}px)`; }
+function renderAt(t) {
+  for (const k in S) $(k).style.opacity = win(t, S[k][0], S[k][1], k === 'bed' ? .01 : .25);
+  // 1 bed: phone buzz from 1.2 s
+  const buzz = t > 1.2 && t < 4.2 ? 7 * (0.6 + 0.4 * Math.sin(t * 9)) : 0;
+  bg('bed', t, 1.02, 1.16, 0, 60, 0, -30, buzz);
+  $('clock').style.opacity = win(t, .3, 5.4, .4) * (t > 1.2 && t < 4.2 ? .75 + .25 * Math.sin(t * 40) : 1);
+  cap('c1', t, 1.6, 5.5);
+  // 2 surf: fast push + speed shake
+  bg('surf', t, 1.05, 1.28, 120, -90, 20, -40, 6);
+  cap('c2', t, 6.4, 10.1);
+  // 3 detective: lens moves over the broken grey gearbox (left of surf.png)
+  bg('det', t, 1.15, 1.2, 160, 170, 0, 0);
+  const lin = out(ramp(t, 10.3, 11.1)), lx = 230 - 160 * ease(ramp(t, 11.2, 12.4)) + 30 * Math.sin(t * 1.3), ly = 260 + 40 * ease(ramp(t, 11.2, 12.4));
+  for (const el of [$('lens'), $('handle')]) el.style.opacity = lin * (1 - ramp(t, 15.3, 15.7));
+  $('lens').style.left = lx + 'px'; $('lens').style.top = ly + 'px'; $('lens').style.transform = `scale(${.7 + .3 * lin})`;
+  $('handle').style.left = (lx + 470) + 'px'; $('handle').style.top = (ly + 470) + 'px';
+  const li = $('lensimg'), fx = 0.155, fy = 0.6;                 // focus point in surf.png (fraction)
+  li.style.left = (280 - 22 - fx * 3400 + (lx - 230) * -0.6) + 'px'; li.style.top = (280 - 22 - fy * 3400 + (ly - 300) * -0.6) + 'px';
+  [['t1', 12.6], ['t2', 13.1], ['t3', 13.6]].forEach(([id, a]) => { const e = out(ramp(t, a, a + .3)) * (1 - ramp(t, 14.2, 14.5)); $(id).style.opacity = e; $(id).style.transform = `scale(${.6 + .4 * e})`; });
+  cap('c3', t, 14.3, 15.8);
+  // 4 product
+  const pk = ease(ramp(t, S.prod[0], S.prod[1]));
+  $('pimg').style.transform = `translate(-50%,-50%) scale(${.92 + .1 * pk}) rotate(${-1.5 + 3 * pk}deg)`;
+  $('sweep').style.left = (-300 + 1700 * ramp(t, 16.0, 17.2)) + 'px';
+  cap('c4', t, 16.0, 20.4);
+  [['k1', 17.4], ['k2', 18.0], ['k3', 18.6]].forEach(([id, a]) => { $(id).style.opacity = out(ramp(t, a, a + .3)); $(id).style.transform = `translateX(${(1 - out(ramp(t, a, a + .3))) * -40}px)`; });
+  // 5 install: impact at 21.0 s
+  const hit = Math.max(0, 1 - Math.abs(t - 21.0) / .5);
+  bg('inst', t, 1.25, 1.06, 40, 0, 40, -20, 22 * hit * hit);
+  $('flash').style.opacity = t >= 20.95 ? Math.max(0, .85 - (t - 20.95) * 1.6) : 0;
+  cap('c5', t, 21.4, 24.6);
+  // 6 sunrise
+  bg('sun', t, 1.04, 1.14, -40, 30, 0, -40);
+  cap('c6', t, 25.0, 30.4);
+  // 7 end card
+  $('eline').style.width = 360 * out(ramp(t, 30.7, 31.4)) + 'px';
+  $('eq').style.opacity = out(ramp(t, 31.0, 31.6)); $('eq').style.transform = `translateY(${(1 - out(ramp(t, 31, 31.6))) * 30}px)`;
+}
+window.renderAt = renderAt; window.TOTAL = TOTAL;
+renderAt(0);
+</script></body></html>
