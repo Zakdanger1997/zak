@@ -147,9 +147,23 @@ def parse_page(page, carry):
     nums = [w for w in body if NUM.match(w["text"]) and 8.5 <= w["size"] <= 10 and w["x0"] < tx - 5]
     labels = [w for w in body if w["size"] >= 11.5 and w["x0"] < tx]
     # block rules are the horizontal rules that start at the table's left edge (row rules start further right)
-    hz = [e for e in page.edges if e["orientation"] == "h" and 30 < e["x1"] - e["x0"] < 560 and hdr_bottom - 20 < e["top"] < 800]
+    # drawn rules only (thin rectangles and lines); the edges of filled cell backgrounds are not rules
+    thin = [r for r in page.rects if r["height"] <= 4] + [l for l in page.lines if abs(l["top"] - l["bottom"]) <= 1]
+    hz = [e for e in thin if 30 < e["x1"] - e["x0"] < 560 and hdr_bottom - 20 < e["top"] < 800]
     left = min((e["x0"] for e in hz), default=30)
-    pcuts = sorted({hdr_bottom - 1, 800, *cuts(hz, left + 10, left + 30)})
+    # a block rule runs unbroken from the table's left edge across the number columns (segments joined);
+    # short rules inside the label column alone are cell decorations, not block ends
+    num_right = max((w["x1"] for w in nums), default=tx) - 10
+    spans = {}
+    for e in sorted(hz, key=lambda e: e["x0"]):
+        key = next((k for k in spans if abs(k - e["top"]) <= 1.5), e["top"])
+        segs = spans.setdefault(key, [])
+        if segs and e["x0"] <= segs[-1][1] + 3:
+            segs[-1][1] = max(segs[-1][1], e["x1"])
+        else:
+            segs.append([e["x0"], e["x1"]])
+    rules = [y for y, segs in spans.items() if any(a <= left + 10 and b >= num_right for a, b in segs)]
+    pcuts = sorted({hdr_bottom - 1, 800, *cuts([{"orientation": "h", "top": y, "x0": 0, "x1": 1} for y in rules], 1, 0)})
     tcuts = cuts(page.edges, tx + 5, tx + 100)
     # dimension-page and weight columns: the two right-most clusters of numbers in the type area
     xs = sorted({round(w["x0"]) for w in body if NUM.match(w["text"]) and w["x0"] > tx + 20})
