@@ -1,6 +1,6 @@
 # Catalogue revisions in use (Phase 3)
 
-These are the newest revisions on imakreduktor.com as of 2026-12. The website's newest copy counts as the authoritative one **until Zakaria confirms otherwise**. Older revisions stay in `pdf/` (git-ignored) for checking old offers.
+These are the newest revisions on imakreduktor.com as of 2026-12. The newest copy on the website is the authoritative one (decision D-008, confirmed by Zakaria İbrahim on 2026-12-15). Older revisions stay in `pdf/` (git-ignored) for checking old offers.
 
 | Family | File used | Rating rows | Status |
 |---|---|---|---|
