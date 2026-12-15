@@ -15,6 +15,7 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-009 | 2026-12-15 | Thermistor code: **447 = 3× PTC thermistor** is the code to use. Catalogue code 441 ("PTC X 1 thermistor") is old and is not used in new offers, even though the current catalogues still print it. 447 is not printed in any current catalogue; its wording comes from past offers ("447: 3X PTC Thermistor"). | Zakaria İbrahim | Approved |
 | D-010 | 2026-12-15 | Brake codes are the same in every family, IRS included: **412 = EMF brake, 413 = Fatih brake**. The IRS catalogue's list (412 = Fatih, 413 = Other, IRS p18) is not used. | Zakaria İbrahim | Approved |
 | D-011 | 2026-12-15 | MA/MK thermal power (`catalogues/data/mamk_thermal_power.csv`, catalogue p17) is a **hard limit**, used exactly as printed (the catalogue gives no reference conditions or correction factors). A unit whose power is above the "Gearbox without cooling" value is not offered without cooling. The selector shows which of the three printed cooling methods cover the power and a person chooses one; it never adds cooling, or its price, by itself. A "-" in the table means no value: that size/stage is not offered. | Zakaria İbrahim | Approved |
+| D-012 | 2026-12-15 | The MA/MK thermal check (D-011) compares the **motor's rated power** with the thermal power table. Closes F-003. | Zakaria İbrahim | Approved |
 
 ## Open follow-ups
 
@@ -22,4 +23,4 @@ Every rule the system follows comes from an entry here. Entries are never edited
 |---|---|---|
 | F-001 | Case C (Sumitomo Paramax replacement): confirm whether the customer was told about +40 mm shaft height and different foot holes. | Zakaria İbrahim |
 | F-002 | Case A (NORD SK 7382): reason for the change from 9 rpm (June offer) to 11 rpm (December offer) is unknown. Not used as a rule. | Unresolved |
-| F-003 | D-011: which power is compared with the thermal limit — the motor's rated power or the machine's absorbed power? Until answered, the selector uses the motor's rated power, which is the higher one, and says so in the case file. | Zakaria İbrahim |
+| F-003 | Closed by D-012: the thermal check uses the motor's rated power. | Closed |
