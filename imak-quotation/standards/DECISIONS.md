@@ -24,6 +24,9 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-018 | 2026-12-15 | Minimum service factor comes from the catalogue: the application's load class (U/M/H) in the catalogue's application table, with the catalogue's service-factor chart for hours/day and starts per hour. D-002 (SF below 1.0 only if listed) still applies. | Zakaria İbrahim | Approved |
 | D-019 | 2026-12-15 | HEIC photos from customers are converted to JPG inside the git-ignored `private/` folder and read there (nameplates, drawings). Values read from a photo are marked "read from photo" and checked by a person; nothing is guessed where the photo is unclear. | Zakaria İbrahim | Approved |
 | D-020 | 2026-12-15 | The D-015 defaults are confirmed: mounting B3/M1 foot-mounted, 400 V 50 Hz, I-MAK standard paint. They are still shown in each offer as a stated assumption and approved per case. | Zakaria İbrahim | Approved |
+| D-021 | 2026-12-15 | Load class "S" (printed for planing machine, hammer and engraving machine in the metal-working section of the load-class table) is treated as **H** (heavy) in the service factor chart. | Zakaria İbrahim | Approved |
+| D-022 | 2026-12-15 | Hours per day exactly on a band limit use the **higher band**: 3 h/day uses 3…10, 10 h/day uses 10…24. | Zakaria İbrahim | Approved |
+| D-023 | 2026-12-15 | Starts per hour are **not** used in the service factor: the selector applies only the catalogue chart (driving machine, hours/day, load class). This replaces the mention of starts in D-018. | Zakaria İbrahim | Approved |
 
 ## Open follow-ups
 

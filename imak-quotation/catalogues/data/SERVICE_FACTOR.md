@@ -28,13 +28,13 @@
 | | 3–10 | 1.5 | 1.75 | 2.25 |
 | | 10–24 | 1.75 | 2 | 2.5 |
 
-## Findings that need a person (selector stops and asks)
+## Findings (SF-1 to SF-3 decided; SF-4 to SF-6 make the selector ask)
 
 | # | Finding |
 |---|---|
-| SF-1 | **Class "S"** is printed for three metal-working machines (planing machine, hammer, engraving machine; MA-MK p29 and the same page in every catalogue). S is not a column of table 2, so there is no SF for it. |
-| SF-2 | **No starts-per-hour factor.** The catalogue text says the number of starts affects the service factor, but no table or factor for starts is printed. D-018 mentions starts; the selector can only apply hours/day and load class, and asks when the customer gives a high number of starts. |
-| SF-3 | **Hours/day bands overlap at 3 and 10** (0…3, 3…10, 10…24). For exactly 3 or 10 h/day the band is ambiguous; until decided, the selector asks. |
+| SF-1 | **Decided (D-021): S is treated as H.** Class "S" is printed for three metal-working machines (planing machine, hammer, engraving machine; MA-MK p29 and the same page in every catalogue). S is not a column of table 2, so there is no SF for it. |
+| SF-2 | **Decided (D-023): starts are not used.** No starts-per-hour factor. The catalogue text says the number of starts affects the service factor, but no table or factor for starts is printed. D-018 mentions starts; the selector applies only hours/day and load class. |
+| SF-3 | **Hours/day bands overlap at 3 and 10** (0…3, 3…10, 10…24). Decided (D-022): exactly 3 or 10 h/day uses the higher band. |
 | SF-4 | **Translation mismatches** where the Turkish and English rows mean different machines, e.g. "Soğuk çekme tesisleri" (cold drawing) = "Cooling beds"; "Silindir haddeleme" (roll milling) = "Manipulators"; "Lastik bantlı elevatörler" (rubber belt elevators) = "Ballast elevators"; "Silindirleme makinaları" = "Rolling mills" = FR "Presse"; "Tel çekme tesisleri" (wire drawing) = FR "Enrouleuses". The class is the same in all three languages, but matching a customer's application to a row needs a person when the wording is the only link. |
 | SF-5 | Same machine, different class in different sections: "Planing machines" M (wood working) vs "Planing machine" S (metal working); "Mixers" M in both chemical and rubber. The section must be part of the match. |
 | SF-6 | IRC FEM bands are printed with open limits on both sides (M1 "0,5>X>0", M2 "0,6>X>0,5" …), so an SF of exactly 0.5, 0.6, … belongs to no group. |
