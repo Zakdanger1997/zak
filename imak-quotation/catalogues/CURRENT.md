@@ -17,6 +17,10 @@ These are the newest revisions on imakreduktor.com as of 2026-12. The newest cop
 | IRC hoisting | IRC-Katalog-2024-Rev.00.pdf | `data/irc_ratings.csv` (`tools/parse_irc.py`) | parsed, load / falls / drum / lifting speed / FEM class, spot-checked |
 | ADK / ADS roll-forming | ADK-ADS-Katalog-2024-Rev.00.pdf | – | no rating tables in the catalogue: only ADK 2400–3400 Nm, i = 1.812; ADS 1465–2400 Nm, i = 7.5 / 15 / 30 (pages 7–8). Selection needs I-MAK's data or a question to the factory. |
 
+## Service factor data
+
+Application load classes, the service factor chart and the IRC crane table: see `data/SERVICE_FACTOR.md`.
+
 ## How the data is produced
 
 `tools/parse_ratings.py <pdf> <family> <out.csv>` reads the column names from each page header (so it handles worm tables with efficiency, helical-worm tables with worm and total ratio, A-series tables with an input-speed column), fills merged cells from the ruled segment they span, and records the PDF page for every row.
