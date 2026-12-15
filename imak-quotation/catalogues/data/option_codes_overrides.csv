@@ -1,0 +1,3 @@
+code,families,status,en,replaces,decision,note
+447,all,use,3X PTC Thermistor,441,D-009,"Not printed in the current catalogues; wording from past offers. Turkish and French text not yet confirmed."
+441,all,do not use,PTC X 1 thermistor,,D-009,"Old code; still printed in the current catalogues (e.g. IRK p16, IR p15, YP p14, MAMK p25)."

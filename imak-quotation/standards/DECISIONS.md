@@ -12,6 +12,7 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-006 | 2026-12-15 | Historical learning reads only Zakaria İbrahim's own mailbox. Cases where the original data went to colleagues are kept, marked "original data not available". | Zakaria İbrahim | Approved |
 | D-007 | 2026-12-15 | I-MAK option and type codes (G07, G09, 121, 213, 244, 447, OSG, DV...) are taken from the official catalogues on imakreduktor.com, with page references. | Zakaria İbrahim | Approved |
 | D-008 | 2026-12-15 | For each product family, the newest catalogue revision on imakreduktor.com is the authoritative source for ratings and codes (list in `catalogues/CURRENT.md`). Older revisions are kept only to check old offers. When the website publishes a newer revision, it replaces the old one after a re-parse. Catalogue rows that fail a physics check are used only after a person has checked the page. | Zakaria İbrahim | Approved |
+| D-009 | 2026-12-15 | Thermistor code: **447 = 3× PTC thermistor** is the code to use. Catalogue code 441 ("PTC X 1 thermistor") is old and is not used in new offers, even though the current catalogues still print it. 447 is not printed in any current catalogue; its wording comes from past offers ("447: 3X PTC Thermistor"). | Zakaria İbrahim | Approved |
 
 ## Open follow-ups
 
