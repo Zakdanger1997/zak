@@ -17,6 +17,7 @@ Every row keeps catalogue file, SHA-256 prefix and PDF page, and gets physics ch
   - implied efficiency M2*n2 / (9550*P1) in [0.4, 1.0]
 
 Usage: parse_ratings.py <catalogue.pdf> <family> <out.csv> [first_page last_page]
+       parse_ratings.py --recheck <ratings.csv>...
 """
 import csv
 import hashlib
@@ -26,7 +27,7 @@ import sys
 import pdfplumber
 
 NUM = re.compile(r"^\d+(?:[.,]\d+)?$")
-POLES_RPM = {"2": 2850, "4": 1420, "6": 950, "8": 710}  # typical asynchronous speeds, for the sanity check only
+POLES_RPM = {"2": (2700, 2950), "4": (1340, 1480), "6": (840, 990), "8": (640, 740)}  # asynchronous speed band, sanity check only
 TYPE_WORD = re.compile(r"^\d?(İ|I)?[A-Z]+[A-Z0-9]*$")
 
 
@@ -245,16 +246,17 @@ def check(r):
     except ValueError:
         return ["unparsed number"]
     n1 = int(r["n1_rpm"]) if r["n1_rpm"] else None
+    band = (n1, n1) if n1 else None
     if r.get("n1_col"):
-        n1 = num(r["n1_col"])
+        band = (num(r["n1_col"]),) * 2
     elif r["kind"] == "motor":
         m = re.search(r"(\d)[a-z]$", r["size_motor"].replace(" ", ""))
-        n1 = POLES_RPM.get(m.group(1)) if m else None
-    if n1:
-        dev = (n1 / i - n2) / n2
-        tol = 0.08 if n2 >= 2 else 0.30  # n2 is rounded to 2 digits at very low speeds
-        if abs(dev) > tol:
-            flags.append(f"n2 {n2:g} vs n1/i {n1 / i:.3g} ({dev:+.0%})")
+        band = POLES_RPM.get(m.group(1)) if m else None
+    if band:
+        tol = 0.06 if n2 >= 2 else 0.30  # n2 is rounded to 2 digits at very low speeds
+        lo, hi = band[0] / i * (1 - tol), band[1] / i * (1 + tol)
+        if not lo <= n2 <= hi:
+            flags.append(f"n2 {n2:g} outside n1/i {band[0] / i:.3g}-{band[1] / i:.3g}")
     if p1 > 0:
         eta = m2 * n2 / (9550 * p1)
 
@@ -271,7 +273,23 @@ def check(r):
     return flags
 
 
+def recheck(path):
+    """Re-run the checks on an existing CSV without parsing the PDF again."""
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    for r in rows:
+        r["flags"] = "; ".join(check(r))
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        wr.writeheader()
+        wr.writerows(rows)
+    print(f"{path}: {sum(bool(r['flags']) for r in rows)} flagged of {len(rows)}")
+
+
 def main():
+    if sys.argv[1] == "--recheck":
+        for p in sys.argv[2:]:
+            recheck(p)
+        return
     pdf_path, family, out_path = sys.argv[1:4]
     first, last = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (1, None)
     sha = hashlib.sha256(open(pdf_path, "rb").read()).hexdigest()[:16]
