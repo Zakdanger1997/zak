@@ -1,0 +1,20 @@
+# I-MAK quotation system: decisions log
+
+Every rule the system follows comes from an entry here. Entries are never edited after approval; a change is a new entry that supersedes the old one.
+
+| ID | Date | Decision | Decided by | Status |
+|---|---|---|---|---|
+| D-001 | 2026-12-15 | The old web selector (`imak-reduktor-secim`) and other earlier tools/data are not used. Selection knowledge is built from scratch. | Zakaria İbrahim | Approved |
+| D-002 | 2026-12-15 | A service factor below 1.0 is allowed only when that exact unit/ratio/motor combination is listed in the I-MAK catalogue rating tables. Otherwise it is rejected. | Zakaria İbrahim | Approved |
+| D-003 | 2026-12-15 | The Selector works as an engineer and selects the unit itself from the original requirement. A distributor's i.Guide selection is treated as input to check, never copied as the answer. | Zakaria İbrahim | Approved |
+| D-004 | 2026-12-15 | Every option requested in the latest customer request (fan, thermistor, brake, quantity, paint...) must appear in the offer or be listed as a deliberate, explained change. The Reviewer flags any difference against the latest request, not against earlier ones. | Zakaria İbrahim (from answer "maybe not the same request") | Approved |
+| D-005 | 2026-12-15 | P.I. numbers today come from a manually updated proforma file. The system will need one controlled numbering register so a number is never reused. Exact format to be defined in Phase 4. | Zakaria İbrahim | Open: format pending |
+| D-006 | 2026-12-15 | Historical learning reads only Zakaria İbrahim's own mailbox. Cases where the original data went to colleagues are kept, marked "original data not available". | Zakaria İbrahim | Approved |
+| D-007 | 2026-12-15 | I-MAK option and type codes (G07, G09, 121, 213, 244, 447, OSG, DV...) are taken from the official catalogues on imakreduktor.com, with page references. | Zakaria İbrahim | Approved |
+
+## Open follow-ups
+
+| ID | Item | Owner |
+|---|---|---|
+| F-001 | Case C (Sumitomo Paramax replacement): confirm whether the customer was told about +40 mm shaft height and different foot holes. | Zakaria İbrahim |
+| F-002 | Case A (NORD SK 7382): reason for the change from 9 rpm (June offer) to 11 rpm (December offer) is unknown. Not used as a rule. | Unresolved |
