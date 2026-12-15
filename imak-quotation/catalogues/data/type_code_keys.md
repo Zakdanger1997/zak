@@ -77,7 +77,7 @@ Input orientation × output option, and thermal power (PDF p17, printed 13): ext
   | G07, G08, G09, G10 | all ten |
 
 - `mamk_thermal_power.csv`: thermal power in kW for four cooling methods × sizes 40_–120_ × MA 2/3/4-stage and MK 3/4-stage (180 values). MA 4-stage is "-" for sizes 40–60, which matches the rating tables (no MA 404/504/604).
-  - The catalogue gives **no reference conditions** for these values (ambient temperature, duty, altitude, correction factors) on any page. The selector can compare the transmitted power with them only as a printed limit; how to apply them (and when cooling must be offered) needs a decision from I-MAK.
+  - The catalogue gives **no reference conditions** for these values (ambient temperature, duty, altitude, correction factors) on any page. The selector can compare the transmitted power with them only as a printed limit; decision D-011: they are a hard limit, used as printed; above the no-cooling value a person chooses one of the cooling methods that covers the power (open point F-003: rated vs absorbed power).
   - The second cooling method is printed "Fanlı radyatör soğutma" in Turkish (fan radiator cooling) but "Hydraulic oil cooling" in English and French. Both are kept as printed.
 
 ## A heavy helical — PDF p25 (printed 21)
