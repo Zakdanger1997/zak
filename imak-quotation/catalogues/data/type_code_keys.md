@@ -63,7 +63,22 @@ Example: `MA M 703 - 180 L 4 / G03 - FR SR E BR 353`
 | 7 | Input orientation | G00 … G10 (see `option_codes_manual.csv`) |
 | then | Options | option codes |
 
-Not yet captured: the input-orientation × output-option compatibility matrix and the thermal power tables on PDF p17.
+Input orientation × output option, and thermal power (PDF p17, printed 13): extracted by `tools/extract_mamk_p17.py`.
+
+- `mamk_input_output_matrix.csv`: green cell = listed as connectable ("Giriş Yönlerine Göre Bağlanabilir Çıkış Opsiyonları"), grey = not listed. The page prints no legend, so a grey cell means "not offered in the catalogue", not a proven impossibility: ask the factory before quoting one. 74 of 110 combinations are listed. G07–G10 accept every output option; hollow shaft is listed for every orientation.
+
+  | Input | Listed output options |
+  |---|---|
+  | G00, G03 | Hollow shaft, SL, SR, SD, FR, FR-SR |
+  | G01, G04 | Hollow shaft, SL, SR, SD, FL, FL-SL |
+  | G02 | Hollow shaft, SL, SR, SD |
+  | G05 | Hollow shaft, SR, FR |
+  | G06 | Hollow shaft, SL, FL |
+  | G07, G08, G09, G10 | all ten |
+
+- `mamk_thermal_power.csv`: thermal power in kW for four cooling methods × sizes 40_–120_ × MA 2/3/4-stage and MK 3/4-stage (180 values). MA 4-stage is "-" for sizes 40–60, which matches the rating tables (no MA 404/504/604).
+  - The catalogue gives **no reference conditions** for these values (ambient temperature, duty, altitude, correction factors) on any page. The selector can compare the transmitted power with them only as a printed limit; how to apply them (and when cooling must be offered) needs a decision from I-MAK.
+  - The second cooling method is printed "Fanlı radyatör soğutma" in Turkish (fan radiator cooling) but "Hydraulic oil cooling" in English and French. Both are kept as printed.
 
 ## A heavy helical — PDF p25 (printed 21)
 
@@ -124,6 +139,7 @@ The planetary catalogue has **no option-code table** (no Kod/Code list); IPR opt
 | C-4 | MAMK prints BSR as "Backstop light" — almost certainly "Backstop right" (IRK p11). | MAMK p19 |
 | C-5 | IRS 212 text is garbled in the PDF; all others read "Food compatible oil VG 220 (CIBUS 220)". | IRS p16 |
 | C-6 | Left/right options: IRK and MAMK use FL/FR/FD, SL/SR/SD, TL/TR, BSL/BSR, EL/ER, SDL/SDR; YP uses its own list (FL, SL, TL …). Use each family's own list. | `option_codes.csv` |
+| C-8 | MA/MK thermal table: Turkish "Fanlı radyatör soğutma" vs English "Hydraulic oil cooling"; no reference conditions printed for thermal power. | MA-MK p17 |
 | C-7 | Ordering-page print errors: MA-MK motor size printed "(S - M - L)" and "902" twice; IR housing list cut off at "72 -". | MA-MK p52, IR p37 |
 
 C-1 is decided (D-009, `option_codes_overrides.csv`): 3× PTC is written as 447, and 441 is not used. C-2 is decided (D-010): 412 = EMF brake and 413 = Fatih brake in every family, IRS included.

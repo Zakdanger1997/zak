@@ -8,7 +8,7 @@ These are the newest revisions on imakreduktor.com as of 2026-12. The newest cop
 | IR helical (inline) | IR_Katalog_2026_Rev.01.pdf | `data/ir_ratings.csv` | parsed |
 | YP parallel shaft | YP-Katalog-2026-Rev.02.pdf | `data/yp_ratings.csv` | parsed |
 | IRS / IRSD worm, helical-worm | IRS-IRSD-Katalog-2026-Rev.03.pdf | `data/irs_ratings.csv` | parsed, spot-checked |
-| MA / MK industrial | MA-MK-Katalog-web-2026.pdf | `data/mamk_ratings.csv` | parsed |
+| MA / MK industrial | MA-MK-Katalog-web-2026.pdf | `data/mamk_ratings.csv`; input/output matrix and thermal power in `data/mamk_input_output_matrix.csv`, `data/mamk_thermal_power.csv` (`tools/extract_mamk_p17.py`) | parsed |
 | A heavy helical | A-Katalog-2024-Rev.00.pdf | `data/a_ratings.csv` | parsed, spot-checked |
 | IRO | IRO-Katalog-2024-Rev.00.pdf | `data/iro_ratings.csv` | parsed |
 | 4DS | 4DS-Katalog-2024-Rev.00.pdf | `data/4ds_ratings.csv` | parsed |
