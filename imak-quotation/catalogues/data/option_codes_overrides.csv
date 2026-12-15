@@ -1,3 +1,5 @@
 code,families,status,en,replaces,decision,note
 447,all,use,3X PTC Thermistor,441,D-009,"Not printed in the current catalogues; wording from past offers. Turkish and French text not yet confirmed."
 441,all,do not use,PTC X 1 thermistor,,D-009,"Old code; still printed in the current catalogues (e.g. IRK p16, IR p15, YP p14, MAMK p25)."
+412,IRS,use,EMF brake,,D-010,"IRS catalogue p18 prints 412 = Fatih brake; not used."
+413,IRS,use,Fatih brake,,D-010,"IRS catalogue p18 prints 413 = Other; not used."

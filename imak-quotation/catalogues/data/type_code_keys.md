@@ -119,11 +119,11 @@ The planetary catalogue has **no option-code table** (no Kod/Code list); IPR opt
 | # | Finding | Where |
 |---|---|---|
 | C-1 | **Decided (D-009): use 447 = 3× PTC; 441 is old.** 447 does not exist in any current catalogue. Past offers write "447: 3X PTC Thermistor"; other past offers write "441: PTC 3x Thermistor". The catalogues list 441 = "PTC X 1 thermistor" and 446 = PT100. | all catalogues, e.g. IRK p16, IR p15, YP p14, MAMK p25 |
-| C-2 | **IRS brake codes differ**: IRS lists 412 = Fatih brake, 413 = Other. All other catalogues list 412 = EMF brake, 413 = Fatih brake. | IRS p18 vs IRK p15, IR p14, YP p13, MAMK p24, 4DS p11, IRC p17 |
+| C-2 | **Decided (D-010): IRS uses the same codes as the others, 412 = EMF, 413 = Fatih.** IRS brake codes differ: IRS lists 412 = Fatih brake, 413 = Other. All other catalogues list 412 = EMF brake, 413 = Fatih brake. | IRS p18 vs IRK p15, IR p14, YP p13, MAMK p24, 4DS p11, IRC p17 |
 | C-3 | 355 = "İ.Mak Motor" in IRS, "İ.Mak/G Motor" in MAMK; 354 = "İ.Mak/W Motor" in most, "Wat Motor" in IRS, "Watt Motor" in MAMK (wording). | IRS p17, MAMK p23 |
 | C-4 | MAMK prints BSR as "Backstop light" — almost certainly "Backstop right" (IRK p11). | MAMK p19 |
 | C-5 | IRS 212 text is garbled in the PDF; all others read "Food compatible oil VG 220 (CIBUS 220)". | IRS p16 |
 | C-6 | Left/right options: IRK and MAMK use FL/FR/FD, SL/SR/SD, TL/TR, BSL/BSR, EL/ER, SDL/SDR; YP uses its own list (FL, SL, TL …). Use each family's own list. | `option_codes.csv` |
 | C-7 | Ordering-page print errors: MA-MK motor size printed "(S - M - L)" and "902" twice; IR housing list cut off at "72 -". | MA-MK p52, IR p37 |
 
-C-1 is decided (D-009, `option_codes_overrides.csv`): 3× PTC is written as 447, and 441 is not used. Until a person decides C-2, the selector must not choose 412/413 for an IRS brake by itself: it stops and asks.
+C-1 is decided (D-009, `option_codes_overrides.csv`): 3× PTC is written as 447, and 441 is not used. C-2 is decided (D-010): 412 = EMF brake and 413 = Fatih brake in every family, IRS included.
