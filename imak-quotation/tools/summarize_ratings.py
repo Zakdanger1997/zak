@@ -25,11 +25,13 @@ def main():
         lines.append(f"| {rows[0]['family']} | {rows[0]['catalogue']} | {len(rows)} | "
                      f"{len({r['page'] for r in rows})} | {len(f)} |")
     lines += ["", "## Flagged rows", "",
-              "| Family | PDF page | Type | P1 kW | n2 rpm | i | M2 Nm | SF | Check |", "|---|---|---|---|---|---|---|---|---|"]
+              "| Family | PDF page | Type | i | Values | Check |", "|---|---|---|---|---|---|"]
     for r in flagged:
-        typ = " ".join(x for x in (r["variants"], r["size_motor"]) if x)
-        lines.append(f"| {r['family']} | {r['page']} | {typ} | {r['p1_kw']} | {r['n2_rpm']} | {r['ratio']} | "
-                     f"{r['m2_nm']} | {r['sf']} | {r['flags']} |")
+        typ = r.get("type") or r.get("stage_type") or " ".join(
+            x for x in (r.get("variants", ""), r.get("size_motor", "")) if x)
+        vals = ", ".join(f"{k}={r[k]}" for k in ("p1_kw", "n2_rpm", "m2_nm", "sf", "mmax_nm", "t2_10000", "t2_20000",
+                                                   "t2_50000", "t2_100000", "t2max_nm") if r.get(k))
+        lines.append(f"| {r['family']} | {r['page']} | {typ} | {r.get('ratio', '')} | {vals} | {r['flags']} |")
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"{len(flagged)} flagged rows -> {out}")
 

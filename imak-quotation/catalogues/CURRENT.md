@@ -12,10 +12,10 @@ These are the newest revisions on imakreduktor.com as of 2026-12. The newest cop
 | A heavy helical | A-Katalog-2024-Rev.00.pdf | `data/a_ratings.csv` | parsed, spot-checked |
 | IRO | IRO-Katalog-2024-Rev.00.pdf | `data/iro_ratings.csv` | parsed |
 | 4DS | 4DS-Katalog-2024-Rev.00.pdf | `data/4ds_ratings.csv` | parsed |
-| IPR / IPRK planetary | Planet-Katalog-2024-Rev.00.pdf | – | different table layout (T2 vs n2·h matrix), parser to do |
-| IRNX shaft-mounted | IRNX-Katalog-2024-Rev.00.pdf | – | different layout (power by duty hours), parser to do |
-| IRC crane | IRC-Katalog-2024-Rev.00.pdf | – | different layout (drum, lifting speed, FEM class), parser to do |
-| ADK / ADS | ADK-ADS-Katalog-2024-Rev.00.pdf | – | no rating tables found yet, to check |
+| IPR / IPRK planetary | Planet-Katalog-2024-Rev.00.pdf | `data/ipr_ratings.csv` (`tools/parse_planet.py`) | parsed, T2 by n2·h life, spot-checked |
+| IRNX shaft-mounted | IRNX-Katalog-2024-Rev.00.pdf | `data/irnx_ratings.csv` (`tools/parse_irnx.py`) | parsed, power by load and hours/day, spot-checked |
+| IRC hoisting | IRC-Katalog-2024-Rev.00.pdf | `data/irc_ratings.csv` (`tools/parse_irc.py`) | parsed, load / falls / drum / lifting speed / FEM class, spot-checked |
+| ADK / ADS roll-forming | ADK-ADS-Katalog-2024-Rev.00.pdf | – | no rating tables in the catalogue: only ADK 2400–3400 Nm, i = 1.812; ADS 1465–2400 Nm, i = 7.5 / 15 / 30 (pages 7–8). Selection needs I-MAK's data or a question to the factory. |
 
 ## How the data is produced
 
