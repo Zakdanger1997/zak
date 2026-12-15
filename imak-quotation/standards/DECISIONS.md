@@ -23,6 +23,7 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-017 | 2026-12-15 | If the customer asks for a gearbox only, only a gearbox is offered. No motor is added, not even as an option. | Zakaria İbrahim | Approved |
 | D-018 | 2026-12-15 | Minimum service factor comes from the catalogue: the application's load class (U/M/H) in the catalogue's application table, with the catalogue's service-factor chart for hours/day and starts per hour. D-002 (SF below 1.0 only if listed) still applies. | Zakaria İbrahim | Approved |
 | D-019 | 2026-12-15 | HEIC photos from customers are converted to JPG inside the git-ignored `private/` folder and read there (nameplates, drawings). Values read from a photo are marked "read from photo" and checked by a person; nothing is guessed where the photo is unclear. | Zakaria İbrahim | Approved |
+| D-020 | 2026-12-15 | The D-015 defaults are confirmed: mounting B3/M1 foot-mounted, 400 V 50 Hz, I-MAK standard paint. They are still shown in each offer as a stated assumption and approved per case. | Zakaria İbrahim | Approved |
 
 ## Open follow-ups
 
