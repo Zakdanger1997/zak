@@ -8,7 +8,7 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-002 | 2026-12-15 | A service factor below 1.0 is allowed only when that exact unit/ratio/motor combination is listed in the I-MAK catalogue rating tables. Otherwise it is rejected. | Zakaria İbrahim | Approved |
 | D-003 | 2026-12-15 | The Selector works as an engineer and selects the unit itself from the original requirement. A distributor's i.Guide selection is treated as input to check, never copied as the answer. | Zakaria İbrahim | Approved |
 | D-004 | 2026-12-15 | Every option requested in the latest customer request (fan, thermistor, brake, quantity, paint...) must appear in the offer or be listed as a deliberate, explained change. The Reviewer flags any difference against the latest request, not against earlier ones. | Zakaria İbrahim (from answer "maybe not the same request") | Approved |
-| D-005 | 2026-12-15 | P.I. numbers today come from a manually updated proforma file. The system will need one controlled numbering register so a number is never reused. Exact format to be defined in Phase 4. | Zakaria İbrahim | Open: format pending |
+| D-005 | 2026-12-15 | P.I. numbers today come from a manually updated proforma file. The system will need one controlled numbering register so a number is never reused. Exact format to be defined in Phase 4. | Zakaria İbrahim | Closed by D-024 |
 | D-006 | 2026-12-15 | Historical learning reads only Zakaria İbrahim's own mailbox. Cases where the original data went to colleagues are kept, marked "original data not available". | Zakaria İbrahim | Approved |
 | D-007 | 2026-12-15 | I-MAK option and type codes (G07, G09, 121, 213, 244, 447, OSG, DV...) are taken from the official catalogues on imakreduktor.com, with page references. | Zakaria İbrahim | Approved |
 | D-008 | 2026-12-15 | For each product family, the newest catalogue revision on imakreduktor.com is the authoritative source for ratings and codes (list in `catalogues/CURRENT.md`). Older revisions are kept only to check old offers. When the website publishes a newer revision, it replaces the old one after a re-parse. Catalogue rows that fail a physics check are used only after a person has checked the page. | Zakaria İbrahim | Approved |
@@ -27,6 +27,10 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | D-021 | 2026-12-15 | Load class "S" (printed for planing machine, hammer and engraving machine in the metal-working section of the load-class table) is treated as **H** (heavy) in the service factor chart. | Zakaria İbrahim | Approved |
 | D-022 | 2026-12-15 | Hours per day exactly on a band limit use the **higher band**: 3 h/day uses 3…10, 10 h/day uses 10…24. | Zakaria İbrahim | Approved |
 | D-023 | 2026-12-15 | Starts per hour are **not** used in the service factor: the selector applies only the catalogue chart (driving machine, hours/day, load class). This replaces the mention of starts in D-018. | Zakaria İbrahim | Approved |
+| D-024 | 2026-12-16 | P.I. number = customer country's dialling code + 2-digit year + 3-digit running number, counted per country and shared by the whole team (e.g. 380 26 069). The system keeps one register so a number is never reused. Completes D-005. | Zakaria İbrahim | Approved |
+| D-025 | 2026-12-16 | Every proforma carries the full bank block for its invoice currency, IBAN included. A proforma with an empty IBAN line is blocked by the Reviewer. | Zakaria İbrahim | Approved |
+| D-026 | 2026-12-16 | The customs tariff number depends on the product: 848340909000 or 848340239000. Which products take 848340239000 is still to be given (F-004); until then the system asks. | Zakaria İbrahim | Approved |
+| D-027 | 2026-12-16 | The service factor line in a proforma is written "Service Factor (Sf): <value>". | Zakaria İbrahim | Approved |
 
 ## Open follow-ups
 
@@ -35,3 +39,4 @@ Every rule the system follows comes from an entry here. Entries are never edited
 | F-001 | Case C (Sumitomo Paramax replacement): confirm whether the customer was told about +40 mm shaft height and different foot holes. | Zakaria İbrahim |
 | F-002 | Case A (NORD SK 7382): reason for the change from 9 rpm (June offer) to 11 rpm (December offer) is unknown. Not used as a rule. | Unresolved |
 | F-003 | Closed by D-012: the thermal check uses the motor's rated power. | Closed |
+| F-004 | D-026: which products use customs tariff 848340239000 instead of 848340909000? (Seen on worm and helical geared motors.) | Zakaria İbrahim |
