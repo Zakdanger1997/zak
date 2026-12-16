@@ -2,6 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Session knowledge graph (read first for context)
+
+A graphify knowledge graph of prior gearbox/motor sales work is saved at **`.graphify/convo/`**:
+- `graph.json` — queryable map (customers ↔ i.Mak units ↔ competitor equivalents ↔ catalogues ↔ documents)
+- `GRAPH_REPORT.md` — god nodes, communities, surprising connections
+- `graph.html` — interactive view · `source/` — the corpus it was built from
+
+To recall past context without re-reading everything, query it with the **graphify** skill (`.claude/skills/graphify/`), e.g. `graphify query "..."` from `.graphify/convo/`. It is a **summary map, not every detail** — exact ratios/torques/weights/prices still come from the i.Mak catalogues and the proformas. Re-run `graphify --update` and re-commit after significant new work.
+
 ## Repository Overview
 
 This is **Salesably Marketplace**, a collection of Claude Code plugins for sales and marketing teams. It functions as a marketplace that users add to Claude Code, then install individual plugins from.
